@@ -1,20 +1,27 @@
-name: gaussian_splatting
+# Adapted to the server `dlgaze` environment (Python 3.12 + PyTorch 2.11 cu128, H100 / sm_90).
+# Build note: the CUDA extensions must be compiled with a CUDA 12.8 toolkit matching
+# torch cu128 (on the server: ~/envs/cuda-12.8), e.g.
+#   CUDA_HOME=$HOME/envs/cuda-12.8 PATH=$HOME/envs/cuda-12.8/bin:$PATH \
+#   TORCH_CUDA_ARCH_LIST="9.0" python -m pip install --no-build-isolation --no-deps <submodule>
+# The server has no internet access; install from offline wheels when needed.
+name: dlgaze
 channels:
-  - pytorch
   - conda-forge
   - defaults
 dependencies:
-  - cudatoolkit=11.6
-  - plyfile
-  - python=3.7.13
-  - pip=22.3.1
-  - pytorch=1.12.1
-  - torchaudio=0.12.1
-  - torchvision=0.13.1
-  - tqdm
+  - python=3.12
+  - pip
+  - setuptools
   - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu128
+    - torch==2.11.0+cu128
+    - torchvision==0.26.0+cu128
+    - numpy==2.5.4
+    - opencv-python-headless==5.0.0.93
+    - plyfile==1.1.5
+    - tqdm==4.66.5
+    - joblib==1.6.0
+    - scipy==1.16.3
     - submodules/diff-gaussian-rasterization
     - submodules/simple-knn
     - submodules/fused-ssim
-    - opencv-python
-    - joblib
